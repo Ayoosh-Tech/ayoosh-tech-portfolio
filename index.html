@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('ayoosh-theme') || 'dark';
+        document.documentElement.dataset.theme = savedTheme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aishat Ize Muhammed | Ayoosh-Tech</title>
+    <meta
+      name="description"
+      content="Aishat Ize Muhammed is a software developer based in Kano, Nigeria, building practical digital solutions, from community platforms to AI-focused applications."
+    />
+    <meta name="author" content="Aishat Ize Muhammed" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aishat Ize Muhammed | Ayoosh-Tech" />
+    <meta
+      property="og:description"
+      content="Software developer building thoughtful digital experiences that solve real problems."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

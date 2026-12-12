@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: 8 13 11;
+  --surface: 16 26 21;
+  --surface-secondary: 21 35 27;
+  --primary: 16 185 129;
+  --primary-dark: 4 120 87;
+  --mint: 167 243 208;
+  --text-primary: 245 247 245;
+  --text-secondary: 163 179 168;
+  --border: 167 243 208;
+  --gold: 201 169 110;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: 247 250 248;
+  --surface: 255 255 255;
+  --surface-secondary: 235 244 238;
+  --primary: 5 150 105;
+  --primary-dark: 4 120 87;
+  --mint: 4 120 87;
+  --text-primary: 20 35 27;
+  --text-secondary: 83 105 92;
+  --border: 21 128 85;
+  --gold: 161 120 45;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-background text-text-primary font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: #f5f7f5;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--mint));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.25em] text-mint/80;
+  }
+  .section-title {
+    @apply font-display text-4xl leading-[1.05] text-text-primary sm:text-5xl lg:text-6xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-background transition-colors duration-300 hover:bg-mint;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-mint/25 px-6 py-3 text-sm font-medium text-text-primary transition-colors duration-300 hover:border-mint hover:bg-mint/5;
+  }
+  .card {
+    @apply rounded-2xl border border-mint/10 bg-surface;
+  }
+}
+
+.profile-character-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.profile-character-halo {
+  position: absolute;
+  inset: 9% 7% 13%;
+  z-index: 0;
+  border-radius: 48% 52% 44% 56%;
+  background: radial-gradient(ellipse at center, rgba(16,185,129,.16), transparent 68%);
+  filter: blur(14px);
+}
+.profile-character {
+  max-height: 520px;
+  filter: drop-shadow(0 24px 34px rgba(0,0,0,.22));
+  animation: character-float 6s ease-in-out infinite;
+}
+@keyframes character-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-character { animation: none; }
+
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
