@@ -20,7 +20,8 @@ function HeroIllustration() {
       <img
         src="/images/profile/ayoosh-avatar.png"
         alt="Illustrated profile character representing the portfolio owner"
-        className="profile-character relative z-10 mx-auto h-auto w-full object-contain"
+        //className="profile-character relative z-10 mx-auto h-auto w-full object-contain"//
+        className="profile-character relative z-10 mx-auto aspect-square w-72 rounded-full border-4 border-emerald-500/70 bg-emerald-950/30 object-cover object-center shadow-[0_0_35px_rgba(16,185,129,0.25)]"
       />
       <p className="relative z-10 mt-2 text-center font-mono text-[10px] uppercase tracking-[0.24em] text-mint/70">
         Ayoosh-Tech · Software Developer
